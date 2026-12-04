@@ -1,11 +1,7 @@
-Aqui está o `README.md` atualizado com o nome e o link real do seu repositório (`Fuga-do-complexo` no perfil `grazynoronha08`):
-
-```markdown
 # Fuga do Complexo
 
 Jogo 2D de furtividade (*stealth*) e quebra-cabeças desenvolvido em **Python** com **PyOpenGL** e **GLFW** para a disciplina de **Computação Gráfica** da **Universidade Federal do Ceará (UFC) — Campus de Russas**.
 
----
 
 ## Sobre o Jogo
 
