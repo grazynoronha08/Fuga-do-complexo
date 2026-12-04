@@ -1,3 +1,6 @@
+Aqui está o `README.md` atualizado com o nome e o link real do seu repositório (`Fuga-do-complexo` no perfil `grazynoronha08`):
+
+```markdown
 # Fuga do Complexo
 
 Jogo 2D de furtividade (*stealth*) e quebra-cabeças desenvolvido em **Python** com **PyOpenGL** e **GLFW** para a disciplina de **Computação Gráfica** da **Universidade Federal do Ceará (UFC) — Campus de Russas**.
@@ -36,7 +39,7 @@ O jogador assume o papel de um agente infiltrado em um complexo de segurança di
 ## Estrutura do Projeto
 
 ```text
-fuga-do-complexo/
+Fuga-do-complexo/
 ├── main.py              # Loop principal GLFW, câmera 2D, estados e lógica das salas
 ├── renderer.py          # Pipeline OpenGL 3.3 Core, shaders, projeção ortográfica e texturas
 ├── map_manager.py       # Matriz do mapa, colisão AABB, raycasting de visão e iluminação local
@@ -48,9 +51,23 @@ fuga-do-complexo/
 │   └── fragment.glsl    # Fragment shader com iluminação radial e tint
 └── textures/            # Sprites em pixel art (agentes, guardas, abrigo, algema, terminais, etc.)
 
+```
+
+---
+
+## Como Executar
+
+### 1. Pré-requisitos
+
+* Python 3.10 ou superior instalado
+* Placa de vídeo / driver com suporte a **OpenGL 3.3 Core Profile**
+
+### 2. Instalação e Execução
+
+```bash
 # Clone o repositório
-git clone [https://github.com/SEU-USUARIO/fuga-do-complexo.git](https://github.com/SEU-USUARIO/fuga-do-complexo.git)
-cd fuga-do-complexo
+git clone [https://github.com/grazynoronha08/Fuga-do-complexo.git](https://github.com/grazynoronha08/Fuga-do-complexo.git)
+cd Fuga-do-complexo
 
 # (Opcional) Crie e ative um ambiente virtual
 python -m venv venv
@@ -64,3 +81,14 @@ pip install -r requirements.txt
 
 # Execute o jogo
 python main.py
+
+```
+
+---
+
+## Tecnologias Utilizadas
+
+* **Python 3**
+* **PyOpenGL** & **GLFW** (janela, contexto OpenGL 3.3 Core e entrada de teclado)
+* **NumPy** (matrizes de transformação ortográfica, *view* e *model*)
+* **Pillow (PIL)** (carregamento de sprites e geração dinâmica de texto/HUD em pixel art)
