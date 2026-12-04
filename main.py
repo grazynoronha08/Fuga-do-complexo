@@ -127,7 +127,7 @@ def create_level_objects(map_mgr: MapManager):
         Collectible(*map_mgr.tile_to_world(19, 1), "battery"),
         Collectible(*map_mgr.tile_to_world(25, 1), "keycard"),
         Collectible(*map_mgr.tile_to_world(13, 3), "battery"),
-        Collectible(*map_mgr.tile_to_world(17, 1), "handcuffs"),  # Única algema do jogo (Sala 3)
+        Collectible(*map_mgr.tile_to_world(17, 1), "handcuffs"),  # Algema do jogo (Sala 3)
         artifact_item,
     ]
 
@@ -543,7 +543,6 @@ def main():
 
             active_light_radius = 0.0
             if in_dark_s3:
-                # Sala 3 continua usando o shader normal com lanterna
                 renderer.set_float("u_ambientLight", 0.03)
                 if player.has_flashlight and player.flashlight_on and player.flashlight_battery > 0.0:
                     active_light_radius = 155.0

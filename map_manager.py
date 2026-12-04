@@ -5,7 +5,7 @@ TILE_SIZE = 64.0
 
 # Legenda da matriz (27 colunas x 21 linhas):
 # '0' = Chão | '1' = Parede | 'H' = Esconderijo | 'D' = Porta de Entrada | 'F' = Porta Falsa
-# '2' = Porta Certa Sala 1->2 | '3' = Porta Certa Sala 2->3 | '4' = Porta Sala 3->4 | 'E' = Extração
+# '2' = Porta Certa Sala 1->2 | '3' = Porta Certa Sala 2->3 | '4' = Porta Sala 3->4 | 'E' = Final
 RAW_MAP = [
     "111111111111111111111111111",  # Row 0
     "100000100000001000100000001",  # Row 1 (Sala 4 canto superior direito ampliado | Sala 3 norte)

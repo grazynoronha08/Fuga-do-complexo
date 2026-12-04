@@ -12,7 +12,7 @@ class Player:
         self.speed = 240.0
         self.lives = 3
         self.keycards = 0
-        self.handcuffs = 0  # Novo: contador de algemas
+        self.handcuffs = 0  
         self.has_flashlight = False
         self.flashlight_on = False
         self.flashlight_battery = 100.0
@@ -178,7 +178,7 @@ class StealthGuard:
         self.alerted = False
         self.lost_sight_timer = 0.0
         self.suspended = False
-        self.arrested = False  # Novo: guarda preso
+        self.arrested = False  
         self.emergency_boost = 1.0
 
     def reset(self):
