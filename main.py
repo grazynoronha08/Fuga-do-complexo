@@ -556,7 +556,10 @@ def main():
                 renderer.set_float("u_ambientLight", 1.0)
                 renderer.set_float("u_lightRadius", 0.0)
                 if in_dark_s4:
-                    active_light_radius = 55.0  # Raio de luz baixa dentro do corredor escuro da Sala 4
+                    if player.has_flashlight and player.flashlight_on and player.flashlight_battery > 0.0:
+                        active_light_radius = 155.0  # Lanterna ligada: enxerga o corredor
+                    else:
+                        active_light_radius = 28.0   # Lanterna desligada: quase sem visão (só o próprio pé)
 
             map_mgr.draw(renderer, curr_room, player_x=player.x, player_y=player.y, player_in_dark=in_dark_s4)
 
