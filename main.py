@@ -25,7 +25,7 @@ STATE_GAME_OVER = 4
 GENDER_MAN = 0
 GENDER_WOMAN = 1
 
-EMERGENCY_DURATION = 45.0
+EMERGENCY_DURATION = 25.0
 
 
 def create_level_objects(map_mgr: MapManager):
@@ -54,6 +54,7 @@ def create_level_objects(map_mgr: MapManager):
         ),
         # Guarda 6 (Sala 4 - Corredor sul)
         StealthGuard([map_mgr.tile_to_world(4, 8), map_mgr.tile_to_world(12, 8)], patrol_speed=115.0, chase_speed=185.0, detect_radius=145.0, room_id=4),
+        # Guarda 7 (Sala 4 - Central)
         StealthGuard(
             [
                 map_mgr.tile_to_world(7, 4),
@@ -119,10 +120,10 @@ def create_level_objects(map_mgr: MapManager):
         PulsingSensor(*map_mgr.tile_to_world(11, 2), base_size=44.0, phase=2.4, hidden_in_dark=True),
     ]
 
-    artifact_item = Collectible(*map_mgr.tile_to_world(3, 5), "artifact")
+    artifact_item = Collectible(*map_mgr.tile_to_world(2, 5), "artifact")
     collectibles = [
         Collectible(*map_mgr.tile_to_world(11, 15), "keycard"),
-        Collectible(*map_mgr.tile_to_world(25, 11), "keycard"),
+        Collectible(*map_mgr.tile_to_world(25, 17), "keycard"),
         Collectible(*map_mgr.tile_to_world(15, 7), "flashlight"),
         Collectible(*map_mgr.tile_to_world(19, 1), "battery"),
         Collectible(*map_mgr.tile_to_world(25, 1), "keycard"),
@@ -150,7 +151,7 @@ def create_level_objects(map_mgr: MapManager):
         sala4_sensors,
         collectibles,
         artifact_item,
-        terminals,
+        terminals, 
         vault_barrier,
     )
 
@@ -163,7 +164,7 @@ def main():
     glfw.window_hint(glfw.CONTEXT_VERSION_MINOR, 3)
     glfw.window_hint(glfw.OPENGL_PROFILE, glfw.OPENGL_CORE_PROFILE)
 
-    window = glfw.create_window(WINDOW_WIDTH, WINDOW_HEIGHT, "Fuga do Complexo - UFC Russas", None, None)
+    window = glfw.create_window(WINDOW_WIDTH, WINDOW_HEIGHT, "Fuga do Complexo - UFC Russas", None, None)    
     glfw.make_context_current(window)
     glEnable(GL_BLEND)
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA)
@@ -280,7 +281,7 @@ def main():
                 g.suspended = False
                 g.alerted = True
                 g.emergency_boost = 1.22
-        set_status("PROTOCOLO DE EMERGENCIA! 45S PARA ESCAPAR PELA SAIDA VERDE!", 5.0)
+        set_status("PROTOCOLO DE EMERGENCIA! 25S PARA ESCAPAR PELA SAIDA VERDE!", 5.0)
 
     def reset_emergency_on_timeout():
         nonlocal emergency_active, emergency_timer
@@ -376,10 +377,11 @@ def main():
 
             if player.is_hidden and not was_hidden:
                 set_status("ESCONDIDO NA SOMBRA! OS GUARDAS NAO PODEM TE VER", 2.5)
-
+            
             if map_mgr.touched_fake_door:
                 map_mgr.touched_fake_door = False
-                set_status("PORTA FALSA! ESSA PORTA ESTA SELADA - TENTE OUTRA!", 2.5)
+                if player.keycards >= curr_room:
+                    set_status("PORTA FALSA! ESSA PORTA ESTA SELADA - TENTE OUTRA!", 2.5)
 
             if curr_room != prev_room:
                 room_checkpoints[curr_room] = (player.x, player.y)
@@ -390,7 +392,7 @@ def main():
                 if curr_room == 1:
                     set_status("SALA 1: USE OS ESCONDERIJOS E PEGUE O CARTAO!", 4.5)
                 elif curr_room == 2:
-                    set_status("SALA 2: CALCULE O RITMO DOS QUADRADOS DE LASER!", 4.0)
+                    set_status("SALA 2: DESVIE DOS QUADRADOS DE LASER!", 4.0)
                 elif curr_room == 3:
                     set_status("SALA 3: PROCURE A LANTERNA NO ESCURO E USE (F)!", 4.5)
                 elif curr_room == 4:
@@ -554,7 +556,7 @@ def main():
                 renderer.set_float("u_ambientLight", 1.0)
                 renderer.set_float("u_lightRadius", 0.0)
                 if in_dark_s4:
-                    active_light_radius = 95.0  # Raio de luz baixa dentro do corredor escuro da Sala 4
+                    active_light_radius = 55.0  # Raio de luz baixa dentro do corredor escuro da Sala 4
 
             map_mgr.draw(renderer, curr_room, player_x=player.x, player_y=player.y, player_in_dark=in_dark_s4)
 
@@ -655,4 +657,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main() 
