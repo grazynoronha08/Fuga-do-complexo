@@ -134,7 +134,12 @@ class MapManager:
             if extra_blocker_fn and extra_blocker_fn(sx, sy, 2.0):
                 return False
         return True
-
+    
+    def is_entrance_safe_zone(self, wx: float, wy: float) -> bool:
+        """Retorna True no espaço da porta de entrada da Sala 1 (tiles (4, 18) e (5, 18))."""
+        col, row = self.world_to_tile(wx, wy)
+        return (col in (4, 5)) and (row == 18)
+    
     def check_wall_collision(self, x: float, y: float, half_size: float, keycards_collected: int, is_player: bool = True) -> bool:
         """Verifica colisão AABB contra paredes, porta de entrada, portas falsas e portas trancadas."""
         min_col = max(0, int((x - half_size) // TILE_SIZE))

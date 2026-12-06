@@ -197,7 +197,7 @@ class StealthGuard:
     def _can_move_to(self, nx: float, ny: float, map_manager, lasers: list[TimedLaser]) -> bool:
         if map_manager.check_wall_collision(nx, ny, self.hitbox_half, 0, is_player=False):
             return False
-        if map_manager.is_hiding_spot(nx, ny):
+        if map_manager.is_hiding_spot(nx, ny) or map_manager.is_entrance_safe_zone(nx, ny):
             return False
 
         # Evita atravessar a linha de qualquer laser ativo (mesmo durante o intervalo apagado)
@@ -240,8 +240,9 @@ class StealthGuard:
             return
 
         in_same_room = map_manager.get_current_room(player.x, player.y) == self.room_id
+        in_safe_zone = map_manager.is_entrance_safe_zone(player.x, player.y)
 
-        if not in_same_room or player.is_hidden:
+        if not in_same_room or player.is_hidden or in_safe_zone:
             self.forget_player()
         elif force_chase:
             self.alerted = True
